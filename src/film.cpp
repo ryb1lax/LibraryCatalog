@@ -3,6 +3,7 @@
 
 #include <stdexcept>
 #include <utility>
+#include <tuple>
 
 namespace {
 unsigned long long nextId = 0;
@@ -31,6 +32,7 @@ Film::Film(const Film& other)
     : Film(other.title_, other.director_, other.year_, other.durationMinutes_,
            other.totalLicenses_, other.availableLicenses_) {
     actors_ = other.actors_;
+    dailyRate_ = other.dailyRate_;
 }
 
 Film& Film::operator=(const Film& other) {
@@ -38,6 +40,7 @@ Film& Film::operator=(const Film& other) {
     std::string title = other.title_;
     std::string director = other.director_;
     actors_ = other.actors_;
+    dailyRate_ = other.dailyRate_;
     title_.swap(title);
     director_.swap(director);
     year_ = other.year_;
@@ -53,6 +56,7 @@ Film::Film(Film&& other)
     : Film(other.title_, other.director_, other.year_, other.durationMinutes_,
            other.totalLicenses_, other.availableLicenses_) {
     actors_ = std::move(other.actors_);
+    dailyRate_ = other.dailyRate_;
 }
 
 Film& Film::operator=(Film&& other) {
@@ -66,6 +70,7 @@ Film& Film::operator=(Film&& other) {
         totalLicenses_ = other.totalLicenses_;
         availableLicenses_ = other.availableLicenses_;
         actors_ = std::move(other.actors_);
+        dailyRate_ = other.dailyRate_;
     }
     return *this;
 }
@@ -173,4 +178,30 @@ bool Film::checkInvariant() const {
            totalLicenses_ >= 0 && totalLicenses_ <= kMaxLicenses && // п. 5
            availableLicenses_ >= 0 &&                               // п. 6
            availableLicenses_ <= totalLicenses_;                    // п. 6
+}
+
+bool Film::setDailyRate(Money rate) {
+    if (rate < Money{}) return false;
+    dailyRate_ = rate;
+    return true;
+}
+
+namespace {
+auto filmKey(const Film& film) {
+    // Рік зберігаємо за значенням, рядки належать самому фільму.
+    return std::tuple_cat(std::tie(film.director(), film.title()),
+                          std::make_tuple(film.year()));
+}
+}
+
+bool operator==(const Film& a, const Film& b) {
+    return filmKey(a) == filmKey(b);
+}
+
+bool operator!=(const Film& a, const Film& b) {
+    return !(a == b);
+}
+
+bool operator<(const Film& a, const Film& b) {
+    return filmKey(a) < filmKey(b);
 }

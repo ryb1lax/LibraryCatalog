@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ActorList.h"
+#include "Money.h"
 
 #include <cstddef>
 #include <string>
@@ -28,6 +29,9 @@ public:
     Film(Film&& other);
     Film& operator=(Film&& other);
     ~Film();
+
+    Money dailyRate() const { return dailyRate_; }
+    bool setDailyRate(Money rate);
 
     void addActor(std::string name);
     const ActorList& actors() const { return actors_; }
@@ -92,4 +96,11 @@ private:
     int totalLicenses_ = 0;
     int availableLicenses_ = 0;
     ActorList actors_;
+    Money dailyRate_;
 };
+
+bool operator==(const Film& a, const Film& b);
+bool operator!=(const Film& a, const Film& b);
+bool operator<(const Film& a, const Film& b);
+std::ostream& operator<<(std::ostream& out, const Film& film);
+std::istream& operator>>(std::istream& in, Film& film);
