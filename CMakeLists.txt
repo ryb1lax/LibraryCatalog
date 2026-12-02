@@ -40,6 +40,7 @@ endif()
 
 # ---- Бібліотека з класами каталогу (її збирають і програма, і тести) ----
 add_library(catalog_core STATIC
+    src/Money.cpp
     src/Book.h
     src/Book.cpp
     src/film.h
@@ -51,6 +52,9 @@ target_include_directories(catalog_core PUBLIC src)
 target_link_libraries(catalog_core PUBLIC project_options)
 
 # ---- Консольна програма з першої лабораторної ----
+add_executable(book_demo src/book_demo.cpp)
+target_link_libraries(book_demo PRIVATE catalog_core)
+
 add_executable(LibraryCatalog src/main.cpp)
 target_link_libraries(LibraryCatalog PRIVATE catalog_core)
 
