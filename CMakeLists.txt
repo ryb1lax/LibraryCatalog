@@ -44,6 +44,7 @@ add_library(catalog_core STATIC
     src/Book.cpp
     src/film.h
     src/viewer.cpp
+    src/ActorList.cpp
     src/film.cpp
 )
 target_include_directories(catalog_core PUBLIC src)
@@ -55,6 +56,9 @@ target_link_libraries(LibraryCatalog PRIVATE catalog_core)
 
 add_executable(lifetime_demo src/lifetime_demo.cpp)
 target_link_libraries(lifetime_demo PRIVATE catalog_core)
+
+add_executable(actor_demo src/actor_demo.cpp)
+target_link_libraries(actor_demo PRIVATE catalog_core)
 
 # Тести класів фільмотеки
 if(LAB_BUILD_TESTS)

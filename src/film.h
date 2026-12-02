@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ActorList.h"
+
 #include <cstddef>
 #include <string>
 
@@ -23,7 +25,12 @@ public:
          int total, int available);
     Film(const Film& other);
     Film& operator=(const Film& other);
+    Film(Film&& other);
+    Film& operator=(Film&& other);
     ~Film();
+
+    void addActor(std::string name);
+    const ActorList& actors() const { return actors_; }
 
     // Внутрішній номер об’єкта зберігається до кінця його життя.
     unsigned long long recordId() const { return recordId_; }
@@ -84,4 +91,5 @@ private:
     int durationMinutes_ = kMinDurationMinutes;
     int totalLicenses_ = 0;
     int availableLicenses_ = 0;
+    ActorList actors_;
 };

@@ -29,12 +29,15 @@ Film::Film(std::string title, std::string director, int year, int minutes,
 
 Film::Film(const Film& other)
     : Film(other.title_, other.director_, other.year_, other.durationMinutes_,
-           other.totalLicenses_, other.availableLicenses_) {}
+           other.totalLicenses_, other.availableLicenses_) {
+    actors_ = other.actors_;
+}
 
 Film& Film::operator=(const Film& other) {
     // Підготуємо копії перед зміною полів; номер об’єкта зберігається.
     std::string title = other.title_;
     std::string director = other.director_;
+    actors_ = other.actors_;
     title_.swap(title);
     director_.swap(director);
     year_ = other.year_;
@@ -42,6 +45,33 @@ Film& Film::operator=(const Film& other) {
     totalLicenses_ = other.totalLicenses_;
     availableLicenses_ = other.availableLicenses_;
     return *this;
+}
+
+// Метадані копіюємо, щоб джерело залишалося коректним фільмом.
+// Масив акторів передається новому власнику без копіювання.
+Film::Film(Film&& other)
+    : Film(other.title_, other.director_, other.year_, other.durationMinutes_,
+           other.totalLicenses_, other.availableLicenses_) {
+    actors_ = std::move(other.actors_);
+}
+
+Film& Film::operator=(Film&& other) {
+    if (this != &other) {
+        std::string title = other.title_;
+        std::string director = other.director_;
+        title_.swap(title);
+        director_.swap(director);
+        year_ = other.year_;
+        durationMinutes_ = other.durationMinutes_;
+        totalLicenses_ = other.totalLicenses_;
+        availableLicenses_ = other.availableLicenses_;
+        actors_ = std::move(other.actors_);
+    }
+    return *this;
+}
+
+void Film::addActor(std::string name) {
+    actors_.add(std::move(name));
 }
 
 Film::~Film() {
