@@ -1,0 +1,18 @@
+ctor Film Global live=1
+begin main
+ctor Film Local live=2
+ctor Film Inner live=3
+dtor Film Inner live=2
+ctor Viewer Olena live=3
+desk: Olena
+desk: Olena
+ctor Film Restored live=4
+ctor Film Owned live=5
+ctor Film InVector live=6
+end main
+dtor Film InVector live=5
+dtor Film Owned live=4
+dtor Film Restored live=3
+dtor Film Local live=2
+dtor Viewer Olena live=1
+dtor Film Global live=0

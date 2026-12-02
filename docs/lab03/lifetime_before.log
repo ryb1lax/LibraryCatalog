@@ -1,0 +1,27 @@
+ctor Film Global live=1
+begin main
+ctor Film Local live=2
+ctor Film Inner live=3
+dtor Film Inner live=2
+ctor Viewer Olena live=3
+desk: Olena
+desk: Olena
+ctor Film Restored live=4
+ctor Film Owned live=5
+ctor Film InVector live=6
+end main
+dtor Film InVector live=5
+dtor Film Owned live=4
+dtor Film Local live=3
+dtor Viewer Olena live=2
+dtor Film Global live=1
+
+=================================================================
+==427==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 88 byte(s) in 1 object(s) allocated from:
+    #0 0x7f8bb2d67778  (/lib/x86_64-linux-gnu/libasan.so.8+0xf5778) (BuildId: 85d9ce9deafe5fa81c74ecf61b1542030d5b8453)
+    #1 0x403b0c  (/before+0x403b0c) (BuildId: 98f2d6f1165b0e3b15d48ac89ea8ce003a064102)
+    #2 0x7f8bb210fca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+SUMMARY: AddressSanitizer: 88 byte(s) leaked in 1 allocation(s).

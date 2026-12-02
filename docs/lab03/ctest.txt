@@ -1,0 +1,45 @@
+Test project /tmp/l3/build
+      Start  1: FilmTest.FreshFilmHasDefinedDefaults
+ 1/20 Test  #1: FilmTest.FreshFilmHasDefinedDefaults ...............   Passed    0.01 sec
+      Start  2: FilmTest.SettersAcceptValidValues
+ 2/20 Test  #2: FilmTest.SettersAcceptValidValues ..................   Passed    0.01 sec
+      Start  3: FilmTest.RejectedYearKeepsState
+ 3/20 Test  #3: FilmTest.RejectedYearKeepsState ....................   Passed    0.00 sec
+      Start  4: FilmTest.RejectedTextKeepsState
+ 4/20 Test  #4: FilmTest.RejectedTextKeepsState ....................   Passed    0.01 sec
+      Start  5: FilmTest.RejectedDurationKeepsState
+ 5/20 Test  #5: FilmTest.RejectedDurationKeepsState ................   Passed    0.01 sec
+      Start  6: FilmTest.AddLicensesIncreasesBothCounters
+ 6/20 Test  #6: FilmTest.AddLicensesIncreasesBothCounters ..........   Passed    0.01 sec
+      Start  7: FilmTest.AddLicensesRespectsUpperLimit
+ 7/20 Test  #7: FilmTest.AddLicensesRespectsUpperLimit .............   Passed    0.01 sec
+      Start  8: FilmTest.LendLastLicense
+ 8/20 Test  #8: FilmTest.LendLastLicense ...........................   Passed    0.01 sec
+      Start  9: FilmTest.LendWhenNoLicensesIsRejected
+ 9/20 Test  #9: FilmTest.LendWhenNoLicensesIsRejected ..............   Passed    0.01 sec
+      Start 10: FilmTest.ReturnBeyondTotalIsRejected
+10/20 Test #10: FilmTest.ReturnBeyondTotalIsRejected ...............   Passed    0.00 sec
+      Start 11: FilmTest.LicensesInUseIsComputed
+11/20 Test #11: FilmTest.LicensesInUseIsComputed ...................   Passed    0.00 sec
+      Start 12: FilmTest.InvariantHoldsAfterMixedOperations
+12/20 Test #12: FilmTest.InvariantHoldsAfterMixedOperations ........   Passed    0.00 sec
+      Start 13: FilmTest.ConstFilmCanBeRead
+13/20 Test #13: FilmTest.ConstFilmCanBeRead ........................   Passed    0.01 sec
+      Start 14: FilmTest.IsValidTextChecksFormat
+14/20 Test #14: FilmTest.IsValidTextChecksFormat ...................   Passed    0.01 sec
+      Start 15: FilmTest.TitleGetterReturnsConstReference
+15/20 Test #15: FilmTest.TitleGetterReturnsConstReference ..........   Passed    0.01 sec
+      Start 16: Construction.FilmTitleDelegates
+16/20 Test #16: Construction.FilmTitleDelegates ....................   Passed    0.01 sec
+      Start 17: Construction.FullFilmKeepsAllValues
+17/20 Test #17: Construction.FullFilmKeepsAllValues ................   Passed    0.01 sec
+      Start 18: Construction.InvalidFilmThrowsBeforeRegistration
+18/20 Test #18: Construction.InvalidFilmThrowsBeforeRegistration ...   Passed    0.01 sec
+      Start 19: Construction.CopiesHaveIndependentLifetimes
+19/20 Test #19: Construction.CopiesHaveIndependentLifetimes ........   Passed    0.01 sec
+      Start 20: Construction.ViewerSubscription
+20/20 Test #20: Construction.ViewerSubscription ....................   Passed    0.01 sec
+
+100% tests passed out of 20
+
+Total Test time (real) =   0.14 sec

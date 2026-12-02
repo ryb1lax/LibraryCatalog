@@ -1,0 +1,11 @@
+In file included from /tmp/l3/reorder.cpp:1:
+src/film.h: In constructor ‘Film::Film(std::string, std::string, int, int, int, int)’:
+src/film.h:84:9: warning: ‘Film::durationMinutes_’ will be initialized after [-Wreorder]
+   84 |     int durationMinutes_ = kMinDurationMinutes;
+      |         ^~~~~~~~~~~~~~~~
+src/film.h:83:9: warning:   ‘int Film::year_’ [-Wreorder]
+   83 |     int year_ = kMinYear;
+      |         ^~~~~
+/tmp/l3/reorder.cpp:16:1: warning:   when initialized here [-Wreorder]
+   16 | Film::Film(std::string title, std::string director, int year, int minutes,
+      | ^~~~

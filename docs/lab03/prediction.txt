@@ -1,0 +1,7 @@
+Прогноз перед запуском. Число показує кількість живих об’єктів.
+Обидві версії: ctor Global 1, begin main, ctor Local 2, ctor Inner 3,
+dtor Inner 2, ctor Olena 3, desk: Olena, desk: Olena, ctor Restored 4,
+ctor Owned 5, ctor InVector 6, end main, dtor InVector 5, dtor Owned 4.
+З навмисним витоком: dtor Local 3, dtor Olena 2, dtor Global 1.
+Після виправлення: dtor Restored 3, dtor Local 2, dtor Olena 1,
+dtor Global 0. Другий виклик visitDesk() повторно використовує глядача.

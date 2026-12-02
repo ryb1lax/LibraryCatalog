@@ -1,0 +1,4 @@
+/tmp/l3/explicit.cpp: In function ‘int main()’:
+/tmp/l3/explicit.cpp:3:28: error: conversion from ‘std::string’ {aka ‘std::__cxx11::basic_string<char>’} to non-scalar type ‘Film’ requested
+    3 | int main() { Film f = std::string("Arrival"); }
+      |                            ^~~~~~~~~~~~~~~~~
