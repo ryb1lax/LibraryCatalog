@@ -15,11 +15,18 @@
 //  5. totalLicenses_ лежить у діапазоні [0, 100000];
 //  6. 0 <= availableLicenses_ <= totalLicenses_ (зв’язок двох полів).
 //
-// Виняток до появи конструкторів (ЛР №3): щойно створений об’єкт має
-// порожні title_ і director_, тому isValid() повертає false, доки не
-// задано назву й режисера.
 class Film {
 public:
+    Film();
+    explicit Film(std::string title);
+    Film(std::string title, std::string director, int year, int minutes,
+         int total, int available);
+    Film(const Film& other);
+    Film& operator=(const Film& other);
+    ~Film();
+
+    // Внутрішній номер об’єкта зберігається до кінця його життя.
+    unsigned long long recordId() const { return recordId_; }
     // ---- Межі допустимих значень (частина контракту класу) ----
     static constexpr int kMinYear = 1888;  // рік першого відзнятого фільму
     static constexpr int kMaxYear = 2026;
@@ -70,6 +77,7 @@ private:
     // у тому самому порядку, що й у коментарі над класом.
     bool checkInvariant() const;
 
+    const unsigned long long recordId_;
     std::string title_;
     std::string director_;
     int year_ = kMinYear;

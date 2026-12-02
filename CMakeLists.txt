@@ -13,13 +13,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(LAB_BUILD_TESTS "Збирати тести (потребує завантаження GoogleTest)" ON)
 
-# Санітайзери: на Linux/macOS увімкнені за замовчуванням.
-# На Windows (clang-cl, MSVC) вимкнені: вмикайте -DLAB_ENABLE_SANITIZERS=ON.
-if(WIN32)
-    option(LAB_ENABLE_SANITIZERS "Збирати з санітайзерами" OFF)
-else()
-    option(LAB_ENABLE_SANITIZERS "Збирати з санітайзерами" ON)
-endif()
+# ЛР №3: звичайне збирання або окрема конфігурація із санітайзерами.
+# Підтримуємо також назву параметра з ЛР №2.
+option(LAB_ENABLE_SANITIZERS "Параметр сумісності з ЛР №2" OFF)
+option(ENABLE_SANITIZERS "Build with sanitizers" ${LAB_ENABLE_SANITIZERS})
 
 # ---- Спільні прапорці для наших цілей (але не для GoogleTest) ----
 add_library(project_options INTERFACE)
@@ -27,13 +24,13 @@ add_library(project_options INTERFACE)
 if(MSVC)
     # MSVC і clang-cl: максимальні попередження, UTF-8 для коментарів.
     target_compile_options(project_options INTERFACE /W4 /utf-8)
-    if(LAB_ENABLE_SANITIZERS)
+    if(ENABLE_SANITIZERS)
         # Для MSVC-подібних компіляторів доступний лише AddressSanitizer.
         target_compile_options(project_options INTERFACE /fsanitize=address)
     endif()
 else()
-    target_compile_options(project_options INTERFACE -Wall -Wextra)
-    if(LAB_ENABLE_SANITIZERS)
+    target_compile_options(project_options INTERFACE -Wall -Wextra -Wpedantic)
+    if(ENABLE_SANITIZERS)
         target_compile_options(project_options INTERFACE
             -fsanitize=address,undefined -fno-omit-frame-pointer)
         target_link_options(project_options INTERFACE
@@ -46,6 +43,7 @@ add_library(catalog_core STATIC
     src/Book.h
     src/Book.cpp
     src/film.h
+    src/viewer.cpp
     src/film.cpp
 )
 target_include_directories(catalog_core PUBLIC src)
@@ -55,7 +53,10 @@ target_link_libraries(catalog_core PUBLIC project_options)
 add_executable(LibraryCatalog src/main.cpp)
 target_link_libraries(LibraryCatalog PRIVATE catalog_core)
 
-# ---- Тести (ЛР №2) ----
+add_executable(lifetime_demo src/lifetime_demo.cpp)
+target_link_libraries(lifetime_demo PRIVATE catalog_core)
+
+# Тести класів фільмотеки
 if(LAB_BUILD_TESTS)
     enable_testing()
 
@@ -69,7 +70,7 @@ if(LAB_BUILD_TESTS)
     set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(googletest)
 
-    add_executable(film_tests tests/film_test.cpp)
+    add_executable(film_tests tests/film_test.cpp tests/constructor_test.cpp)
     target_link_libraries(film_tests PRIVATE catalog_core GTest::gtest_main)
 
     include(GoogleTest)

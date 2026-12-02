@@ -9,16 +9,8 @@
 
 namespace {
 
-// Створює коректний фільм. Конструкторів у класу ще немає, тому
-// заповнюємо об’єкт публічними методами.
 Film makeValidFilm() {
-    Film f;
-    f.setTitle("Тіні забутих предків");
-    f.setDirector("Сергій Параджанов");
-    f.setYear(1965);
-    f.setDurationMinutes(97);
-    f.addLicenses(3);
-    return f;
+    return Film("Тіні забутих предків", "Сергій Параджанов", 1965, 97, 3, 3);
 }
 
 // Приймає фільм за константним посиланням: компілюється лише тоді, коли
@@ -35,15 +27,14 @@ std::string describe(const Film& f) {
 // 1. Щойно створений об’єкт: усі поля мають визначені значення.
 TEST(FilmTest, FreshFilmHasDefinedDefaults) {
     Film f;
-    EXPECT_EQ(f.title(), "");
-    EXPECT_EQ(f.director(), "");
+    EXPECT_EQ(f.title(), "Untitled");
+    EXPECT_EQ(f.director(), "Unknown");
     EXPECT_EQ(f.year(), Film::kMinYear);
     EXPECT_EQ(f.durationMinutes(), Film::kMinDurationMinutes);
     EXPECT_EQ(f.totalLicenses(), 0);
     EXPECT_EQ(f.availableLicenses(), 0);
     EXPECT_FALSE(f.isAvailable());
-    // Назва й режисер порожні, тому інваріант ще не виконується.
-    EXPECT_FALSE(f.isValid());
+    EXPECT_TRUE(f.isValid());
 }
 
 // 2. Успішна зміна полів: методи повертають true, значення записано.

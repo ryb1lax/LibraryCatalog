@@ -1,4 +1,52 @@
 #include "film.h"
+#include "lifetime.h"
+
+#include <stdexcept>
+#include <utility>
+
+namespace {
+unsigned long long nextId = 0;
+}
+
+Film::Film() : Film("Untitled") {}
+
+Film::Film(std::string title)
+    : Film(std::move(title), "Unknown", kMinYear, kMinDurationMinutes, 0, 0) {}
+
+Film::Film(std::string title, std::string director, int year, int minutes,
+           int total, int available)
+    : recordId_(++nextId), title_(std::move(title)),
+      director_(std::move(director)), year_(year), durationMinutes_(minutes),
+      totalLicenses_(total), availableLicenses_(available) {
+    if (!isValidText(title_) || !isValidText(director_)) {
+        throw std::invalid_argument("Invalid film title or director");
+    }
+    if (!checkInvariant()) {
+        throw std::out_of_range("Film values outside the permitted range");
+    }
+    lifetime::created("Film", title_);
+}
+
+Film::Film(const Film& other)
+    : Film(other.title_, other.director_, other.year_, other.durationMinutes_,
+           other.totalLicenses_, other.availableLicenses_) {}
+
+Film& Film::operator=(const Film& other) {
+    // Підготуємо копії перед зміною полів; номер об’єкта зберігається.
+    std::string title = other.title_;
+    std::string director = other.director_;
+    title_.swap(title);
+    director_.swap(director);
+    year_ = other.year_;
+    durationMinutes_ = other.durationMinutes_;
+    totalLicenses_ = other.totalLicenses_;
+    availableLicenses_ = other.availableLicenses_;
+    return *this;
+}
+
+Film::~Film() {
+    lifetime::destroyed("Film", title_);
+}
 
 // ---- Статичний метод перевірки формату ----
 
