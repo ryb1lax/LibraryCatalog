@@ -1,19 +1,15 @@
-# LibraryCatalog · Лабораторна робота № 4
+# LibraryCatalog · Лабораторна робота № 5
 
-Варіант 1 — фільмотека. Кожен Film володіє списком імен акторів.
-ActorList використовує динамічний масив і правило п’яти, ActorListV2 —
-std::vector і правило нуля. Film зберігає ActorList як поле.
+Варіант 1 — каталог фільмотеки. Ціль LibraryCatalog запускає демонстрацію
+операторів і записує catalog.txt у поточний робочий каталог. Попередня програма
+з меню доступна як book_demo.
 
-У Visual Studio відкрийте кореневу папку з CMakeLists.txt. Після збирання
-виберіть actor_demo для демонстрації чи film_tests для перевірки; Ctrl+F5
-запускає вибрану програму. Під час першого налаштування потрібен GoogleTest.
+Відкрийте кореневу папку в Visual Studio або виконайте:
 
-Збірка з перевіркою пам’яті на Linux:
+    cmake -S . -B build
+    cmake --build build --config Debug
+    ctest --test-dir build -C Debug --output-on-failure
 
-    cmake -S . -B build -DENABLE_SANITIZERS=ON -DCMAKE_BUILD_TYPE=Debug
-    cmake --build build
-    ./build/actor_demo
-    ctest --test-dir build --output-on-failure
-
-Перші 15 рядків початкової діагностики є в docs/asan_double_free.txt.
-Результати фінальної збірки й порівняння noexcept — в docs/lab04.
+Під час першого налаштування CMake завантажує GoogleTest. Для локальної копії
+GoogleTest передайте -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=шлях.
+На Linux збірка з ASan та UBSan вмикається параметром -DENABLE_SANITIZERS=ON.
