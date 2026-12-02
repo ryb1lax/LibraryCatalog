@@ -1,0 +1,15 @@
+=================================================================
+==16==ERROR: AddressSanitizer: heap-use-after-free on address 0x50d000000040 at pc 0x00000040392b bp 0x7ffd30c7dc10 sp 0x7ffd30c7dc08
+READ of size 8 at 0x50d000000040 thread T0
+    #0 0x40392a in ActorList::~ActorList() /tmp/l4/review/ActorList.cpp:13
+    #1 0x40279e in main /tmp/l4/review/check.cpp:10
+    #2 0x7f572d064ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #3 0x7f572d064d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #4 0x402300 in _start (/tmp/l4/review/initial+0x402300) (BuildId: 01d71d31836e567392746b14cab128fa38ca17e3)
+
+0x50d000000040 is located 0 bytes inside of 136-byte region [0x50d000000040,0x50d0000000c8)
+freed by thread T0 here:
+    #0 0x7f572dcbd7a8 in operator delete[](void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:167
+    #1 0x403b3a in ActorList::~ActorList() /tmp/l4/review/ActorList.cpp:13
+    #2 0x402778 in main /tmp/l4/review/check.cpp:9
+    #3 0x7f572d064ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)

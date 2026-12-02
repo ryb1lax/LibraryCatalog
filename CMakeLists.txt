@@ -74,7 +74,8 @@ if(LAB_BUILD_TESTS)
     set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(googletest)
 
-    add_executable(film_tests tests/film_test.cpp tests/constructor_test.cpp)
+    add_executable(film_tests tests/film_test.cpp tests/constructor_test.cpp
+        tests/actor_test.cpp)
     target_link_libraries(film_tests PRIVATE catalog_core GTest::gtest_main)
 
     include(GoogleTest)

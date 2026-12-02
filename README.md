@@ -1,19 +1,19 @@
-# LibraryCatalog · Лабораторна робота 3
+# LibraryCatalog · Лабораторна робота № 4
 
-C++17, варіант 1. Класи Film і Viewer демонструють створення та знищення
-об’єктів у фільмотеці. Основа проєкту — гілка lab02.
+Варіант 1 — фільмотека. Кожен Film володіє списком імен акторів.
+ActorList використовує динамічний масив і правило п’яти, ActorListV2 —
+std::vector і правило нуля. Film зберігає ActorList як поле.
 
-У Visual Studio відкрийте папку з цим README та кореневим CMakeLists.txt.
-Після збирання виберіть lifetime_demo для демонстрації або film_tests для
-тестів і натисніть Ctrl+F5. LibraryCatalog запускає меню книг із ЛР №1.
-Перше налаштування тестів потребує доступу до GoogleTest 1.15.2.
+У Visual Studio відкрийте кореневу папку з CMakeLists.txt. Після збирання
+виберіть actor_demo для демонстрації чи film_tests для перевірки; Ctrl+F5
+запускає вибрану програму. Під час першого налаштування потрібен GoogleTest.
 
-Для Linux із GCC:
+Збірка з перевіркою пам’яті на Linux:
 
     cmake -S . -B build -DENABLE_SANITIZERS=ON -DCMAKE_BUILD_TYPE=Debug
     cmake --build build
-    ./build/lifetime_demo
+    ./build/actor_demo
     ctest --test-dir build --output-on-failure
 
-Журнал друкується у std::clog (stderr). Рядок dtor Film Global live=0
-завершує фінальний запуск. Прогноз і фактичні журнали збережено в docs/lab03.
+Перші 15 рядків початкової діагностики є в docs/asan_double_free.txt.
+Результати фінальної збірки й порівняння noexcept — в docs/lab04.
