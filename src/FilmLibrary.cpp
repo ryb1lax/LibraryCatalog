@@ -31,14 +31,7 @@ std::vector<Film> FilmLibrary::films() const {
 std::ostream& FilmLibrary::save(std::ostream& out) const {
     out << std::to_string(size()) << '\n';
     for (const auto& item : items_) {
-        if (auto f = dynamic_cast<const Film*>(item.get())) out << *f;
-        else if (auto s = dynamic_cast<const DocumentarySeries*>(item.get()))
-            out << "series " << std::quoted(s->title()) << ' ' << std::to_string(s->year())
-                << ' ' << std::to_string(s->episodeCount());
-        else if (auto a = dynamic_cast<const Animation*>(item.get()))
-            out << "animation " << std::quoted(a->title()) << ' ' << std::to_string(a->year())
-                << ' ' << std::quoted(a->technique());
-        else { out.setstate(std::ios::failbit); break; }
+        item->writeRecord(out);
         out << '\n';
     }
     return out;
@@ -61,14 +54,18 @@ std::istream& FilmLibrary::load(std::istream& in) {
         int year;
         if (!(in >> kind >> std::quoted(title) >> year)) return in;
         try {
-            if (kind == "series") {
+            if (kind == "series" || kind == "season") {
                 int episodes;
                 if (!(in >> episodes)) return in;
-                restored.add(std::make_unique<DocumentarySeries>(title, year, episodes));
-            } else if (kind == "animation") {
+                int minutes = 45;
+                if (kind == "season" && !(in >> minutes)) return in;
+                restored.add(std::make_unique<DocumentarySeries>(title, year, episodes, minutes));
+            } else if (kind == "animation" || kind == "animated") {
                 std::string technique;
                 if (!(in >> std::quoted(technique))) return in;
-                restored.add(std::make_unique<Animation>(title, year, technique));
+                int minutes = 90;
+                if (kind == "animated" && !(in >> minutes)) return in;
+                restored.add(std::make_unique<Animation>(title, year, technique, minutes));
             } else { in.setstate(std::ios::failbit); return in; }
         } catch (const std::logic_error&) {
             in.setstate(std::ios::failbit);
@@ -77,4 +74,35 @@ std::istream& FilmLibrary::load(std::istream& in) {
     }
     items_.swap(restored.items_);
     return in;
+}
+
+void FilmLibrary::printCatalog(std::ostream& out) const {
+    for (const auto& item : items_) printItem(*item, out);
+}
+
+Money FilmLibrary::totalDailyRate() const {
+    Money sum;
+    for (const auto& item : items_) sum += item->dailyRate();
+    return sum;
+}
+
+Money FilmLibrary::totalDailyFine() const {
+    Money sum;
+    for (const auto& item : items_) sum += item->dailyFine();
+    return sum;
+}
+
+const LibraryItem* FilmLibrary::longestLoan() const {
+    const LibraryItem* best = nullptr;
+    for (const auto& item : items_)
+        if (!best || item->loanDays() > best->loanDays()) best = item.get();
+    return best;
+}
+
+std::vector<std::string> FilmLibrary::filter(
+        const std::function<bool(const LibraryItem&)>& predicate) const {
+    std::vector<std::string> selected;
+    for (const auto& item : items_)
+        if (predicate(*item)) selected.push_back(item->describe());
+    return selected;
 }

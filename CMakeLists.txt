@@ -40,6 +40,7 @@ endif()
 
 # ---- Бібліотека з класами каталогу (її збирають і програма, і тести) ----
 add_library(catalog_core STATIC
+    src/MediaTypes.cpp
     src/LibraryItem.cpp
     src/Money.cpp
     src/MoneyIO.cpp
@@ -86,7 +87,7 @@ if(LAB_BUILD_TESTS)
     FetchContent_MakeAvailable(googletest)
 
     add_executable(film_tests tests/film_test.cpp tests/constructor_test.cpp
-        tests/actor_test.cpp tests/test_operators.cpp tests/test_hierarchy.cpp)
+        tests/actor_test.cpp tests/test_operators.cpp tests/test_hierarchy.cpp tests/test_polymorphism.cpp)
     target_link_libraries(film_tests PRIVATE catalog_core GTest::gtest_main)
 
     include(GoogleTest)

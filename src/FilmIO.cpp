@@ -49,3 +49,5 @@ std::istream& operator>>(std::istream& in, Film& film) {
     }
     return in;
 }
+
+void Film::writeRecord(std::ostream& out) const { out << *this; }

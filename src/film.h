@@ -33,7 +33,12 @@ public:
     using LibraryItem::describe;
     std::string describe() const override;
 
-    Money dailyRate() const { return dailyRate_; }
+    long long viewingMinutes() const override { return durationMinutes_; }
+    int loanDays() const override { return 3; }
+    Money dailyFine() const override { return dailyRate_; }
+    [[nodiscard]] Film* clone() const override { return new Film(*this); }
+    void writeRecord(std::ostream& out) const override;
+    Money dailyRate() const override { return dailyRate_; }
     bool setDailyRate(Money rate);
 
     void addActor(std::string name);

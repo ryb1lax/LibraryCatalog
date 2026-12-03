@@ -55,3 +55,14 @@ std::string LibraryItem::describe(int width) const {
 void printCard(const LibraryItem& item) {
     std::cout << '#' << item.recordId() << " | " << item.describe(20) << '\n';
 }
+
+void LibraryItem::writeRecord(std::ostream& out) const {
+    out.setstate(std::ios::failbit);
+}
+
+void printItem(const LibraryItem& item, std::ostream& out) {
+    out << item.describe() << " | " << item.viewingMinutes() << " min total"
+        << " | days: " << item.loanDays() << " | UAH/day: " << item.dailyRate() << '\n';
+}
+
+void printItem(const LibraryItem& item) { printItem(item, std::cout); }

@@ -1,3 +1,4 @@
+#include "TestMedia.h"
 #include "FilmLibrary.h"
 #include "Loan.h"
 #include "MediaTypes.h"
@@ -43,16 +44,11 @@ TEST(Hierarchy, CollectionPreservesTypeAndOrder) {
 }
 
 TEST(Hierarchy, CatalogDestroysOwnedItems) {
-    struct Counted : LibraryItem {
-        explicit Counted(int& count) : LibraryItem("Item", 2000), destroyed(count) {}
-        ~Counted() override { ++destroyed; }
-        int& destroyed;
-    };
     int destroyed = 0;
     {
         FilmLibrary library;
-        library.add(std::make_unique<Counted>(destroyed));
-        library.add(std::make_unique<Counted>(destroyed));
+        library.add(std::make_unique<TestMedia>(destroyed));
+        library.add(std::make_unique<TestMedia>(destroyed));
         EXPECT_EQ(destroyed, 0);
     }
     EXPECT_EQ(destroyed, 2);
