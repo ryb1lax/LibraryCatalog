@@ -5,9 +5,6 @@
 #include <utility>
 #include <tuple>
 
-namespace {
-unsigned long long nextId = 0;
-}
 
 Film::Film() : Film("Untitled") {}
 
@@ -16,20 +13,20 @@ Film::Film(std::string title)
 
 Film::Film(std::string title, std::string director, int year, int minutes,
            int total, int available)
-    : recordId_(++nextId), title_(std::move(title)),
-      director_(std::move(director)), year_(year), durationMinutes_(minutes),
+    : LibraryItem(std::move(title), year),
+      director_(std::move(director)), durationMinutes_(minutes),
       totalLicenses_(total), availableLicenses_(available) {
-    if (!isValidText(title_) || !isValidText(director_)) {
+    if (!isValidText(director_)) {
         throw std::invalid_argument("Invalid film title or director");
     }
     if (!checkInvariant()) {
         throw std::out_of_range("Film values outside the permitted range");
     }
-    lifetime::created("Film", title_);
+    lifetime::created("Film", this->title());
 }
 
 Film::Film(const Film& other)
-    : Film(other.title_, other.director_, other.year_, other.durationMinutes_,
+    : Film(other.title(), other.director_, other.year(), other.durationMinutes_,
            other.totalLicenses_, other.availableLicenses_) {
     actors_ = other.actors_;
     dailyRate_ = other.dailyRate_;
@@ -37,13 +34,14 @@ Film::Film(const Film& other)
 
 Film& Film::operator=(const Film& other) {
     // Підготуємо копії перед зміною полів; номер об’єкта зберігається.
-    std::string title = other.title_;
+
     std::string director = other.director_;
-    actors_ = other.actors_;
+    ActorList actors = other.actors_;
+    LibraryItem::operator=(other);
+    actors_ = std::move(actors);
     dailyRate_ = other.dailyRate_;
-    title_.swap(title);
     director_.swap(director);
-    year_ = other.year_;
+
     durationMinutes_ = other.durationMinutes_;
     totalLicenses_ = other.totalLicenses_;
     availableLicenses_ = other.availableLicenses_;
@@ -53,7 +51,7 @@ Film& Film::operator=(const Film& other) {
 // Метадані копіюємо, щоб джерело залишалося коректним фільмом.
 // Масив акторів передається новому власнику без копіювання.
 Film::Film(Film&& other)
-    : Film(other.title_, other.director_, other.year_, other.durationMinutes_,
+    : Film(other.title(), other.director_, other.year(), other.durationMinutes_,
            other.totalLicenses_, other.availableLicenses_) {
     actors_ = std::move(other.actors_);
     dailyRate_ = other.dailyRate_;
@@ -61,11 +59,11 @@ Film::Film(Film&& other)
 
 Film& Film::operator=(Film&& other) {
     if (this != &other) {
-        std::string title = other.title_;
+
         std::string director = other.director_;
-        title_.swap(title);
+        LibraryItem::operator=(other);
         director_.swap(director);
-        year_ = other.year_;
+
         durationMinutes_ = other.durationMinutes_;
         totalLicenses_ = other.totalLicenses_;
         availableLicenses_ = other.availableLicenses_;
@@ -80,20 +78,7 @@ void Film::addActor(std::string name) {
 }
 
 Film::~Film() {
-    lifetime::destroyed("Film", title_);
-}
-
-// ---- Статичний метод перевірки формату ----
-
-bool Film::isValidText(const std::string& text) {
-    if (text.empty() || text.size() > kMaxTextLength) {
-        return false;
-    }
-    // Пробільні символи на краях недопустимі: пробіл, \t, \r, \n, \v, \f
-    // (рядок з самих пробілів теж відхиляється, бо перший символ — пробільний).
-    const std::string whitespace = " \t\r\n\v\f";
-    return whitespace.find(text.front()) == std::string::npos &&
-           whitespace.find(text.back()) == std::string::npos;
+    lifetime::destroyed("Film", this->title());
 }
 
 // ---- Обчислювальні методи ----
@@ -108,13 +93,6 @@ bool Film::isAvailable() const {
 
 // ---- Змінювальні методи ----
 
-bool Film::setTitle(const std::string& title) {
-    if (!isValidText(title)) {
-        return false;
-    }
-    title_ = title;
-    return true;
-}
 
 bool Film::setDirector(const std::string& director) {
     if (!isValidText(director)) {
@@ -124,13 +102,6 @@ bool Film::setDirector(const std::string& director) {
     return true;
 }
 
-bool Film::setYear(int year) {
-    if (year < kMinYear || year > kMaxYear) {
-        return false;
-    }
-    year_ = year;
-    return true;
-}
 
 bool Film::setDurationMinutes(int minutes) {
     if (minutes < kMinDurationMinutes || minutes > kMaxDurationMinutes) {
@@ -170,9 +141,9 @@ bool Film::returnLicense() {
 // ---- Приватний допоміжний метод ----
 
 bool Film::checkInvariant() const {
-    return isValidText(title_) &&                                   // п. 1
+    return isValidText(title()) &&                                   // п. 1
            isValidText(director_) &&                                // п. 2
-           year_ >= kMinYear && year_ <= kMaxYear &&                // п. 3
+           year() >= kMinYear && year() <= kMaxYear &&                // п. 3
            durationMinutes_ >= kMinDurationMinutes &&               // п. 4
            durationMinutes_ <= kMaxDurationMinutes &&               // п. 4
            totalLicenses_ >= 0 && totalLicenses_ <= kMaxLicenses && // п. 5
@@ -204,4 +175,8 @@ bool operator!=(const Film& a, const Film& b) {
 
 bool operator<(const Film& a, const Film& b) {
     return filmKey(a) < filmKey(b);
+}
+
+std::string Film::describe() const {
+    return LibraryItem::describe() + " | " + director_ + " | " + std::to_string(durationMinutes_) + " min";
 }

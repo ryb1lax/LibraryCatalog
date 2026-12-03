@@ -40,6 +40,7 @@ endif()
 
 # ---- Бібліотека з класами каталогу (її збирають і програма, і тести) ----
 add_library(catalog_core STATIC
+    src/LibraryItem.cpp
     src/Money.cpp
     src/MoneyIO.cpp
     src/FilmIO.cpp
@@ -57,6 +58,9 @@ target_link_libraries(catalog_core PUBLIC project_options)
 # ---- Консольна програма з першої лабораторної ----
 add_executable(book_demo src/book_demo.cpp)
 target_link_libraries(book_demo PRIVATE catalog_core)
+
+add_executable(operators_demo src/operators_demo.cpp)
+target_link_libraries(operators_demo PRIVATE catalog_core)
 
 add_executable(LibraryCatalog src/main.cpp)
 target_link_libraries(LibraryCatalog PRIVATE catalog_core)
@@ -82,7 +86,7 @@ if(LAB_BUILD_TESTS)
     FetchContent_MakeAvailable(googletest)
 
     add_executable(film_tests tests/film_test.cpp tests/constructor_test.cpp
-        tests/actor_test.cpp tests/test_operators.cpp)
+        tests/actor_test.cpp tests/test_operators.cpp tests/test_hierarchy.cpp)
     target_link_libraries(film_tests PRIVATE catalog_core GTest::gtest_main)
 
     include(GoogleTest)

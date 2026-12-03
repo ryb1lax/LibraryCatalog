@@ -109,7 +109,7 @@ TEST(Operators, CatalogPreservesEveryStoredField) {
     ASSERT_TRUE(bool(catalog.save(file)));
     ASSERT_TRUE(bool(restored.load(file)));
     ASSERT_EQ(catalog.films(), restored.films());
-    const Film& copy = restored.films().at(0);
+    const auto& copy = dynamic_cast<const Film&>(restored.at(0));
     EXPECT_EQ(copy.durationMinutes(), 122);
     EXPECT_EQ(copy.totalLicenses(), 3);
     EXPECT_EQ(copy.availableLicenses(), 2);
